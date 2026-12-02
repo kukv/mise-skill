@@ -58,7 +58,7 @@ Passing tests are not enough for a change to what ends up on disk. Run it and lo
 ## Pull requests
 
 - CI runs on every pull request: `ci.yaml` (lint, and the tests on Linux and macOS) and
-  `security.yml` (hidden-content scan, gitleaks, dependency scanning, zizmor, actionlint).
+  `security.yml` (hidden-content scan, gitleaks, zizmor).
   All of them must pass.
 - Pin any GitHub Action you add to a full commit SHA with a `# vX.Y.Z` comment. Renovate
   follows them, and the tools in `mise.toml`.
