@@ -28,6 +28,9 @@ mise install
 Each skill is extracted under mise's installs directory and symlinked as
 `<dir>/<skill name>`. Nothing else is needed: no hooks, no extra tools.
 
+Every `SKILL.md` in the repository is a skill, except those under a dot-directory (such as the
+repository's own `.claude/skills`), which are used only when no other skill is found.
+
 ## Versions
 
 Versions are the repository's tags without a leading `v`. A repository without tags is
