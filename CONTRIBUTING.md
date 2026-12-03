@@ -61,10 +61,9 @@ new agent, a different linking rule — needs the design agreed in the issue bef
 - Designs: `docs/superpowers/specs/`
 - Plans: `docs/superpowers/plans/`
 
-Both are written with the [superpowers](https://github.com/obra/superpowers) plugin for
-Claude Code: its `brainstorming` skill produces the design and its `writing-plans` skill
-the plan. You do not need the plugin to contribute — the documents are plain Markdown —
-but new ones should follow the same format and locations.
+Both are written by the maintainer with the
+[superpowers](https://github.com/obra/superpowers) plugin for Claude Code. They are plain
+Markdown; you do not need the plugin to read them or to propose a design in an issue.
 
 ## Checking an install or link change
 
