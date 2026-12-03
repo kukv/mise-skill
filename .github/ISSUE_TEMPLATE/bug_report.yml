@@ -67,3 +67,11 @@ body:
       description: |
         The error or warning as text, ideally from `mise install --verbose`, and `ls -l` of the
         skills directory if a link is wrong. Remove any token before pasting.
+  - type: textarea
+    id: proposed-fix
+    attributes:
+      label: Proposed fix
+      description: |
+        Optional. Pull requests are not accepted, so describe a fix here or link a commit or
+        branch in your fork. It is read as a reference, not merged; if it goes in, you are
+        credited as a co-author. See [CONTRIBUTING.md](https://github.com/kukv/mise-skill/blob/main/CONTRIBUTING.md#how-contributions-work).

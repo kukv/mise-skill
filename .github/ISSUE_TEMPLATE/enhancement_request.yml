@@ -37,3 +37,11 @@ body:
       label: mise-skill version
       description: The commit of the plugin, from `mise plugins ls --urls`, so the current behavior can be checked.
       placeholder: skill  https://github.com/kukv/mise-skill  main  5174525
+  - type: textarea
+    id: proposed-fix
+    attributes:
+      label: Proposed fix
+      description: |
+        Optional. Pull requests are not accepted, so describe a fix here or link a commit or
+        branch in your fork. It is read as a reference, not merged; if it goes in, you are
+        credited as a co-author. See [CONTRIBUTING.md](https://github.com/kukv/mise-skill/blob/main/CONTRIBUTING.md#how-contributions-work).
