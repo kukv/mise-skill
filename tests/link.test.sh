@@ -157,4 +157,23 @@ done
 stray="$(find "$h" -name escape -not -path '*/installs/*' -not -path '*/downloads/*')"
 [ -z "$stray" ] || fail "name: nothing named escape may exist outside installs, got: $stray"
 
+# skills in dot-directories (a repository's own .claude/skills etc.) are not linked
+new_home dot-dirs
+printf '[tools]\n"%s" = "ref:dot-dirs"\n' "$fx" | config
+out="$(m install 2>&1)" || fail "dot-dirs: install should succeed, got: $out"
+for s in alpha beta gamma; do
+  [ -L "$h/.claude/skills/$s" ] || fail "dot-dirs: $s should be linked"
+done
+[ "$(cat "$h/.claude/skills/alpha/.mise-skill")" = "$(installs)/$dir/ref-dot-dirs" ] ||
+  fail "dot-dirs: alpha should come from skills/alpha"
+[ -f "$(installs)/$dir/ref-dot-dirs/skills/alpha/.mise-skill" ] ||
+  fail "dot-dirs: the linked alpha should be skills/alpha"
+[ -e "$h/.claude/skills/dev-only" ] && fail "dot-dirs: dev-only must not be linked"
+
+# when only dot-directories hold skills, they are used
+new_home dot-only
+printf '[tools]\n"%s" = "ref:dot-only"\n' "$fx" | config
+out="$(m install 2>&1)" || fail "dot-only: install should succeed, got: $out"
+[ -L "$h/.claude/skills/hidden" ] || fail "dot-only: hidden should be linked"
+
 echo "ok link"

@@ -23,15 +23,26 @@ function M.parse_name(text)
 end
 
 -- discover(root) -> every skill under root as { name, dir }, where dir holds SKILL.md.
+-- Skills under a dot-directory (a repository's own .claude/skills and the like) are used
+-- only when no other skill is found.
 function M.discover(root)
-    local found = {}
+    local found, hidden = {}, {}
     for _, path in ipairs(file.glob(file.join_path(root, "**", "SKILL.md"))) do
         local name = M.parse_name(file.read(path))
         if name ~= nil and not name:match("^[%w][%w._-]*$") then
             log.warn("mise-skill: ignored " .. path .. ": invalid skill name " .. name)
         elseif name ~= nil then
-            table.insert(found, { name = name, dir = path:sub(1, #path - #"/SKILL.md") })
+            local dir = path:sub(1, #path - #"/SKILL.md")
+            local skill = { name = name, dir = dir }
+            if ("/" .. dir:sub(#root + 2)):find("/%.") then
+                table.insert(hidden, skill)
+            else
+                table.insert(found, skill)
+            end
         end
+    end
+    if #found == 0 then
+        found = hidden
     end
     if #found == 0 then
         error("mise-skill: no SKILL.md with a name was found in " .. root)
