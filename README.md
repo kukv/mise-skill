@@ -2,6 +2,11 @@
 
 [日本語](README.ja.md)
 
+> [!IMPORTANT]
+> **mise-skill is no longer maintained, and this repository will be archived.** mise 2026.12.3 and
+> later can install skills from GitHub repositories without a plugin. See
+> [Moving to mise's own skills](#moving-to-mises-own-skills).
+
 A [mise](https://mise.jdx.dev) backend plugin that installs [agent skills](https://agentskills.io)
 from GitHub repositories and links them where Claude Code and Codex look for them.
 
@@ -30,6 +35,40 @@ Each skill is extracted under mise's installs directory and symlinked as
 
 Every `SKILL.md` in the repository is a skill, except those under a dot-directory (such as the
 repository's own `.claude/skills`), which are used only when no other skill is found.
+
+## Moving to mise's own skills
+
+mise's [`[skills]`](https://mise.jdx.dev/dev-tools/packslip-resources.html#declared-skills) table is
+experimental, so it has to be turned on.
+
+1. Delete the `skill:` entries from `[tools]` and `MISE_SKILL_AGENTS` from `[env]`, then remove the
+   installed skills, their links and the plugin. `mise prune` also removes other tool versions that
+   no config uses; `mise prune --dry-run` lists them first.
+
+   ```sh
+   mise prune
+   mise plugins uninstall skill
+   ```
+
+2. Set the directories to link into, then add each repository and link its skills.
+
+   ```toml
+   # ~/.config/mise/config.toml
+   [settings]
+   experimental = true
+
+   [settings.skills]
+   global_dirs = ["~/.claude/skills", "~/.agents/skills"]
+   ```
+
+   ```sh
+   mise skills add --global --all github:owner/repo
+   mise skills sync --global
+   ```
+
+`--all` adds the skills directly under the repository's `skills` directory. To add only some, or ones
+kept elsewhere, name their directories instead: `mise skills add --global github:owner/repo path/to/skill`.
+Skills follow the default branch unless `--ref <tag>` is given.
 
 ## Versions
 

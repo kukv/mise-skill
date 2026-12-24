@@ -2,6 +2,11 @@
 
 [English](README.md)
 
+> [!IMPORTANT]
+> **mise-skill のメンテナンスは終了し、このリポジトリはアーカイブする予定。** mise 2026.12.3 以降は、
+> plugin なしで GitHub リポジトリのスキルをインストールできる。
+> [mise 本体の skills への移行](#mise-本体の-skills-への移行)を参照。
+
 GitHub リポジトリから [エージェントスキル](https://agentskills.io) を取得し、Claude Code と
 Codex が読むディレクトリへリンクする [mise](https://mise.jdx.dev) の backend plugin。
 
@@ -30,6 +35,41 @@ mise install
 
 リポジトリ内のすべての `SKILL.md` をスキルとして扱う。ただしドットで始まるディレクトリ（リポジトリ
 自身の `.claude/skills` など）の中のものは、ほかにスキルが一つもないときだけ使う。
+
+## mise 本体の skills への移行
+
+mise の [`[skills]`](https://mise.jdx.dev/dev-tools/packslip-resources.html#declared-skills) は
+experimental なので、有効にする必要がある。
+
+1. `[tools]` から `skill:` の行を、`[env]` から `MISE_SKILL_AGENTS` を消し、インストール済みのスキルと
+   リンク、plugin を削除する。`mise prune` は、どの設定からも使われていないほかのツールの版も削除する。
+   対象は `mise prune --dry-run` で確認できる。
+
+   ```sh
+   mise prune
+   mise plugins uninstall skill
+   ```
+
+2. リンク先のディレクトリを設定し、リポジトリごとにスキルを追加してリンクする。
+
+   ```toml
+   # ~/.config/mise/config.toml
+   [settings]
+   experimental = true
+
+   [settings.skills]
+   global_dirs = ["~/.claude/skills", "~/.agents/skills"]
+   ```
+
+   ```sh
+   mise skills add --global --all github:owner/repo
+   mise skills sync --global
+   ```
+
+`--all` はリポジトリの `skills` ディレクトリ直下のスキルを追加する。一部だけ、または別の場所にある
+スキルを追加するときは、代わりにディレクトリを指定する:
+`mise skills add --global github:owner/repo path/to/skill`。
+`--ref <tag>` を付けなければ、既定ブランチに追従する。
 
 ## 版
 
